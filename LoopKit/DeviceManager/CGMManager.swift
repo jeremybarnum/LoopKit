@@ -201,11 +201,6 @@ public protocol CGMManager: DeviceManager {
     /// a small display; nil for nothing. Changes are reported to status observers.
     var shortStatusNote: String? { get }
 
-    /// Whether the manager can read its sensor without more setup. False while it still needs something
-    /// first, such as a code or a pairing; `shortStatusNote` says what. Changes are reported to status
-    /// observers.
-    var canReadSensor: Bool { get }
-
     /// Tears the manager down and asks its delegate to remove it. Returns once the delegate has removed it.
     ///
     /// Implementations that tear down first should finish that teardown, including awaiting any alert
@@ -256,8 +251,6 @@ public extension CGMManager {
     var isSearchingForSensor: Bool { false }
 
     var shortStatusNote: String? { nil }
-
-    var canReadSensor: Bool { true }
 
     /// Override this default behaviour if the CGM Manager needs to complete tasks before being deleted
     func delete() async {
